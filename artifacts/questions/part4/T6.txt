@@ -1,0 +1,4 @@
+10-second windows: count 35 to 63, mean 50.2, standard deviation 7.8 (random arrivals would give about 7.1)
+average balance: 10-second windows 712 to 2161; 1-minute windows 1324 to 1589
+median balance: 10-second windows 236 to 689
+highest window 09:02:00: average 2161, largest single balance 27069, average without that client 1745

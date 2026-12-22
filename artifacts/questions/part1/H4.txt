@@ -1,0 +1,26 @@
+counters: {'map_tasks': 4, 'map_output_records': 4521, 'records_after_combiner': 96}
+month|y	clients
+apr|y=no	237
+apr|y=yes	56
+aug|y=no	554
+aug|y=yes	79
+dec|y=no	11
+dec|y=yes	9
+feb|y=no	184
+feb|y=yes	38
+jan|y=no	132
+jan|y=yes	16
+jul|y=no	645
+jul|y=yes	61
+jun|y=no	476
+jun|y=yes	55
+mar|y=no	28
+mar|y=yes	21
+may|y=no	1305
+may|y=yes	93
+nov|y=no	350
+nov|y=yes	39
+oct|y=no	43
+oct|y=yes	37
+sep|y=no	35
+sep|y=yes	17

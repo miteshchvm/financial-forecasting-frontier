@@ -1,0 +1,82 @@
+{
+  "part": 4,
+  "run_at": "2026-12-22T21:40:09",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "questions": [
+    {
+      "id": "T1",
+      "section": "1. Stream processing and data aggregation",
+      "question": "Implement a Spark Streaming application that reads a stream of data simulating real-time bank transactions, with columns such as 'age', 'job', 'balance', 'duration', and 'y', by breaking the bank.csv dataset into smaller chunks.",
+      "approach": "The rows are cut into nine files of 20 seconds each. A feeder thread drops one file per second into a folder while Spark watches it. Structured Streaming, the current Spark API, picks up each new file as a micro-batch. bank.csv holds clients, not real transactions, so this is a simulation.",
+      "images": [],
+      "function": "read_stream",
+      "output": "T1.txt",
+      "seconds": 24.57
+    },
+    {
+      "id": "T2",
+      "section": "1. Stream processing and data aggregation",
+      "question": "Use Spark Streaming to calculate the average account balance and transaction duration, aggregating the data by job category in real-time. Display the aggregated results as they are updated.",
+      "approach": "A streaming groupBy keeps a running sum and count per job. Complete output mode sends the whole table after every micro-batch. The output below prints it after the first, the fifth and the last batch, for the five largest jobs. The last line compares the final table with a normal batch query.",
+      "images": [],
+      "function": "running_averages",
+      "output": "T2.txt",
+      "seconds": 17.99
+    },
+    {
+      "id": "T3",
+      "section": "2. Real-time model predictions",
+      "question": "Develop a machine learning model using the historical data from the \"bank.csv\" dataset to predict whether a client will subscribe to a term deposit ('y'). You may choose any classification algorithm.",
+      "approach": "The project's delivered random forest is loaded from disk. It was trained on 2,713 rows of bank.csv, treated as history. The 904 rows in the stream were not in that training set, which the code checks.",
+      "images": [],
+      "function": "load_model",
+      "output": "T3.txt",
+      "seconds": 9.82
+    },
+    {
+      "id": "T4",
+      "section": "2. Real-time model predictions",
+      "question": "Integrate the trained model into the Spark Streaming application. Use the model to make real-time predictions as new transaction data is streamed. Ensure that each incoming transaction is accompanied by a prediction of whether the client will subscribe to a term deposit.",
+      "approach": "A fitted PipelineModel can transform a streaming DataFrame directly. The features come from the same function that was used in training. Neither y nor duration is used by the model. y is only compared afterwards, to score the predictions.",
+      "images": [],
+      "function": "predict_on_stream",
+      "output": "T4.txt",
+      "seconds": 13.69
+    },
+    {
+      "id": "T5",
+      "section": "3. Window operations and trend analysis",
+      "question": "Implement window operations in your Spark Streaming application to analyze trends over different time windows (e.g., 10 seconds, 1 minute). Calculate and display the count of transactions and the average balance within these windows.",
+      "approach": "Two queries read the same stream with tumbling windows of 10 seconds and 1 minute, on event time. The median and maximum are added, because a single large balance can move the average of a short window.",
+      "images": [
+        "stream_windows.png"
+      ],
+      "function": "window_trends",
+      "output": "T5.txt",
+      "seconds": 23.72
+    },
+    {
+      "id": "T6",
+      "section": "3. Window operations and trend analysis",
+      "question": "Write a brief analysis of the trends observed in the streaming data. Discuss any interesting patterns or anomalies detected in the transaction count or average balance over the specified windows.",
+      "approach": "Each 10-second count is compared with what random arrivals would give. The window with the highest average balance is recomputed without its largest account.",
+      "images": [],
+      "function": "analyse_windows",
+      "output": "T6.txt",
+      "seconds": 0.0
+    },
+    {
+      "id": "T7",
+      "section": "4. Handling late and out-of-order data",
+      "question": "Modify your Spark Streaming application to handle late and out-of-order data using watermarking. Explain your approach and how it improves the accuracy of real-time analytics.",
+      "approach": "Two groups of transactions are held back on purpose: 60 arrive one chunk late, which is up to 40 seconds, and 20 arrive four chunks late. The query uses 10-second windows on event time and a 40-second watermark. In append mode Spark publishes a window only once the watermark has passed its end, so a published count is final. The last file holds one heartbeat row, five minutes later, which moves the watermark past every window. The result is compared with grouping by arrival time, where a late row lands in the wrong window.",
+      "images": [
+        "late_data.png"
+      ],
+      "function": "late_data",
+      "output": "T7.txt",
+      "seconds": 20.29
+    }
+  ]
+}

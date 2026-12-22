@@ -1,0 +1,3 @@
+rows: 904220 | scheduler: FAIR
+one after the other        total 0.68 s | last run: missing values 0.15 s, category counts 0.22 s, outlier fences 0.18 s, scaling statistics 0.06 s
+four threads, FAIR pools   total 0.31 s | last run: scaling statistics 0.13 s, missing values 0.25 s, category counts 0.28 s, outlier fences 0.31 s

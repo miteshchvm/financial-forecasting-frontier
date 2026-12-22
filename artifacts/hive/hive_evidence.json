@@ -1,0 +1,132 @@
+{
+  "engine": "Spark 4.3.0 with Hive support (spark.sql.catalogImplementation=hive)",
+  "database": "bankdb",
+  "metastore": "embedded Apache Derby (Hive metastore schema)",
+  "warehouse_dir": "hive_warehouse",
+  "tables": {
+    "bank_clients": {
+      "rows": 4521,
+      "partitions": 12,
+      "partition_col": "month"
+    },
+    "bank_full": {
+      "rows": 45211,
+      "partitions": 12,
+      "partition_col": "month"
+    }
+  },
+  "describe_bank_clients": [
+    [
+      "age",
+      "int",
+      null
+    ],
+    [
+      "job",
+      "string",
+      null
+    ],
+    [
+      "marital",
+      "string",
+      null
+    ],
+    [
+      "education",
+      "string",
+      null
+    ],
+    [
+      "default",
+      "string",
+      null
+    ],
+    [
+      "balance",
+      "int",
+      null
+    ],
+    [
+      "housing",
+      "string",
+      null
+    ],
+    [
+      "loan",
+      "string",
+      null
+    ],
+    [
+      "contact",
+      "string",
+      null
+    ],
+    [
+      "day",
+      "int",
+      null
+    ],
+    [
+      "duration",
+      "int",
+      null
+    ],
+    [
+      "campaign",
+      "int",
+      null
+    ],
+    [
+      "pdays",
+      "int",
+      null
+    ],
+    [
+      "previous",
+      "int",
+      null
+    ],
+    [
+      "poutcome",
+      "string",
+      null
+    ],
+    [
+      "y",
+      "string",
+      null
+    ],
+    [
+      "month",
+      "string",
+      null
+    ],
+    [
+      "# Partition Information",
+      "",
+      ""
+    ],
+    [
+      "month",
+      "string",
+      null
+    ]
+  ],
+  "partition_pruning": {
+    "query": "SELECT COUNT(*) FROM bank_clients WHERE month = 'may'",
+    "rows_returned": 1398,
+    "total_rows": 4521,
+    "share_of_rows": 0.3092,
+    "explain_where_may_contains_partition_filters": true,
+    "explain_full_scan_contains_partition_filters": true,
+    "explain_where_may_plan_excerpt": "== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- HashAggregate(keys=[], functions=[count(1)])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1242]\n      +- HashAggregate(keys=[], functions=[partial_count(1)])\n         +- Project\n            +- FileScan parquet spark_catalog.bankdb.bank_clients[month#692] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:..., PartitionFilters: [isnotnull(month#692), (month#692 = may)], PushedFilters: [], ReadSchema: struct<>\n\n"
+  },
+  "queries": [
+    "hive_q1_target",
+    "hive_q2_rate_by_job",
+    "hive_q3_rate_by_month",
+    "hive_q4_rate_by_contact_poutcome",
+    "hive_q5_top_segments",
+    "hive_q6_full_table_partitions"
+  ]
+}

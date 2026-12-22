@@ -1,0 +1,32 @@
+{
+  "row": {
+    "model": "LR pre-call (scikit-learn parity check)",
+    "family": "Logistic Regression (single-node)",
+    "features": "pre-call (no duration)",
+    "class_weight": "no",
+    "deployable": "reference",
+    "fit_seconds": NaN,
+    "val_auc": 0.7159,
+    "val_pr_auc": 0.3629,
+    "val_threshold": 0.18,
+    "val_f1": 0.3911,
+    "val_precision": 0.3636,
+    "val_recall": 0.4231,
+    "test_auc": 0.7522,
+    "test_pr_auc": 0.3723,
+    "test_accuracy_at_0.5": NaN,
+    "test_precision_at_0.5": NaN,
+    "test_recall_at_0.5": NaN,
+    "test_f1_at_0.5": NaN,
+    "test_accuracy": 0.8595,
+    "test_precision": 0.4,
+    "test_recall": 0.4423,
+    "test_f1": 0.4201,
+    "test_tn": 731,
+    "test_fp": 69,
+    "test_fn": 58,
+    "test_tp": 46
+  },
+  "note": "Single-node scikit-learn LogisticRegression (C=1.0, standardised numeric + one-hot features) on the identical split; used only to confirm the Spark ML pipeline reproduces a conventional implementation.",
+  "spark_lr_reg005": null
+}

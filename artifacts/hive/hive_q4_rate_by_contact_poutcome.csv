@@ -1,0 +1,13 @@
+contact,poutcome,clients,subscribers,subscribe_rate_pct
+telephone,success,13,9,69.23
+cellular,success,114,74,64.91
+unknown,other,5,2,40.00
+cellular,other,171,33,19.30
+telephone,other,21,3,14.29
+cellular,failure,447,58,12.98
+telephone,failure,39,5,12.82
+telephone,unknown,228,27,11.84
+cellular,unknown,2164,251,11.60
+unknown,unknown,1313,59,4.49
+unknown,success,2,0,0.00
+unknown,failure,4,0,0.00

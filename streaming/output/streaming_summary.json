@@ -1,0 +1,54 @@
+{
+  "transactions": 1985,
+  "files": 15,
+  "batches": 9,
+  "input_rows_processed": 1985,
+  "total_batch_seconds": 13.54,
+  "alert_windows": 35,
+  "ground_truth_windows": 30,
+  "tp": 30,
+  "fp": 5,
+  "fn": 0,
+  "precision": 0.8571,
+  "recall": 1.0,
+  "f1": 0.9231,
+  "detection_rate_by_type": {
+    "high_value": {
+      "injected": 10,
+      "detected": 10
+    },
+    "velocity": {
+      "injected": 10,
+      "detected": 10
+    },
+    "account_takeover": {
+      "injected": 10,
+      "detected": 10
+    }
+  },
+  "wall_clock_seconds": 17.16,
+  "max_wait_seconds": 60.0,
+  "rules": {
+    "high_value_amount": 1500.0,
+    "velocity_count": 4,
+    "velocity_amount": 1500.0,
+    "rapid_drain_amount": 2500.0,
+    "takeover_risk": 0.8,
+    "takeover_amount": 300.0,
+    "geo_amount": 800.0,
+    "geo_foreign_min": 1,
+    "geo_domestic_min": 1
+  },
+  "streaming_window_minutes": 5,
+  "watermark": "10 minutes",
+  "trigger": "processingTime=1 second; maxFilesPerTrigger=2",
+  "parity": {
+    "batch_alert_windows": 35,
+    "stream_alert_windows": 35,
+    "ground_truth_windows": 30,
+    "batch_stream_overlap": 35,
+    "batch_ground_truth_overlap": 30,
+    "batch_matches_stream": true,
+    "batch_matches_ground_truth": false
+  }
+}

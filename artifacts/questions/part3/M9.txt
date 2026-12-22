@@ -1,0 +1,12 @@
+auc        0.7744
+pr_auc     0.3793
+accuracy   0.8695
+precision  0.4352
+recall     0.4519
+f1         0.4434
+tn         739
+fp         61
+fn         57
+tp         47
+baselines: always 'no' gives accuracy 0.8850; random ranking gives PR-AUC 0.1150
+matches the delivered model: True

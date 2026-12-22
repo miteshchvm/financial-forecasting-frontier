@@ -1,0 +1,21 @@
++---------+---------+-------+
+|col_name |data_type|comment|
++---------+---------+-------+
+|age      |int      |NULL   |
+|job      |string   |NULL   |
+|marital  |string   |NULL   |
+|education|string   |NULL   |
+|default  |string   |NULL   |
+|balance  |int      |NULL   |
+|housing  |string   |NULL   |
+|loan     |string   |NULL   |
+|contact  |string   |NULL   |
+|day      |int      |NULL   |
+|month    |string   |NULL   |
+|duration |int      |NULL   |
+|campaign |int      |NULL   |
+|pdays    |int      |NULL   |
+|previous |int      |NULL   |
+|poutcome |string   |NULL   |
+|y        |string   |NULL   |
++---------+---------+-------+

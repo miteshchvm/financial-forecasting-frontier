@@ -1,0 +1,202 @@
+{
+  "part": 2,
+  "run_at": "2026-12-22T21:22:14",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "questions": [
+    {
+      "id": "S1",
+      "section": "Spark data processing",
+      "question": "Load the bank.csv dataset into a Spark DataFrame.",
+      "approach": "The separator is a semicolon and the file has a header. The schema is inferred.",
+      "images": [],
+      "function": "load_data",
+      "output": "S1.txt",
+      "seconds": 2.32
+    },
+    {
+      "id": "S2",
+      "section": "Spark data processing",
+      "question": "Perform basic data inspection tasks such as showing the first few rows, printing the schema, and displaying a summary of numerical columns.",
+      "approach": "show, printSchema and summary.",
+      "images": [],
+      "function": "inspect_data",
+      "output": "S2.txt",
+      "seconds": 0.92
+    },
+    {
+      "id": "S3",
+      "section": "Spark data processing",
+      "question": "Filter the dataset to include only clients with a balance greater than a certain threshold (e.g., 1000).",
+      "approach": "A narrow transformation, so no shuffle is needed.",
+      "images": [],
+      "function": "filter_balance",
+      "output": "S3.txt",
+      "seconds": 0.49
+    },
+    {
+      "id": "S4",
+      "section": "Spark data processing",
+      "question": "Extract the month from the 'month' column and create a new column for the quarter of the year.",
+      "approach": "The month is text such as 'oct'. to_date with the pattern MMM turns it into a month number, and the quarter follows. initcap is needed because the parser expects 'Oct'.",
+      "images": [],
+      "function": "add_quarter",
+      "output": "S4.txt",
+      "seconds": 1.33
+    },
+    {
+      "id": "S5",
+      "section": "Spark data processing",
+      "question": "Group the data by job type and calculate the average balance and median age for each job category.",
+      "approach": "percentile_approx with a high accuracy setting gives the exact median on data this small.",
+      "images": [],
+      "function": "group_by_job",
+      "output": "S5.txt",
+      "seconds": 0.17
+    },
+    {
+      "id": "S6",
+      "section": "Spark data processing",
+      "question": "Find the total number of clients for each marital status who have subscribed to a term deposit.",
+      "approach": "The rate is added because the groups differ in size.",
+      "images": [],
+      "function": "subscribers_by_marital",
+      "output": "S6.txt",
+      "seconds": 0.18
+    },
+    {
+      "id": "S7",
+      "section": "Spark data processing",
+      "question": "Write a UDF that categorizes clients into age groups ('<30', '30-60', '>60') and apply it to create a new column age_group.",
+      "approach": "A Python UDF, as asked. It moves every row between the JVM and Python, so in production the same rule written with when and otherwise would be faster. The code checks that both give the same groups.",
+      "images": [],
+      "function": "age_group_udf",
+      "output": "S7.txt",
+      "seconds": 2.62
+    },
+    {
+      "id": "S8",
+      "section": "Spark data processing",
+      "question": "Calculate the subscription rate (percentage of clients who subscribed to a term deposit) for each education level.",
+      "approach": "Group and average a yes flag.",
+      "images": [],
+      "function": "rate_by_education",
+      "output": "S8.txt",
+      "seconds": 0.12
+    },
+    {
+      "id": "S9",
+      "section": "Spark data processing",
+      "question": "Identify the top 3 professions that have the highest loan default rate.",
+      "approach": "The default column records credit in default. The number of defaulted clients is shown, because every group is small.",
+      "images": [],
+      "function": "top_default_jobs",
+      "output": "S9.txt",
+      "seconds": 0.15
+    },
+    {
+      "id": "S10",
+      "section": "Spark data processing",
+      "question": "Concatenate the 'job' and 'marital' columns into a new column 'job_marital'.",
+      "approach": "concat_ws with an underscore.",
+      "images": [],
+      "function": "concat_job_marital",
+      "output": "S10.txt",
+      "seconds": 0.15
+    },
+    {
+      "id": "S11",
+      "section": "Spark data processing",
+      "question": "Use string functions to convert the 'contact' column to uppercase.",
+      "approach": "The upper function writes each value in capitals. The original column is kept, so the two can be compared.",
+      "images": [],
+      "function": "uppercase_contact",
+      "output": "S11.txt",
+      "seconds": 0.11
+    },
+    {
+      "id": "S12",
+      "section": "Data visualization and insights",
+      "question": "Convert the Spark DataFrame to a Pandas DataFrame.",
+      "approach": "toPandas brings every row to the driver. That is safe for 4,521 rows. For a large table, aggregate in Spark first.",
+      "images": [],
+      "function": "to_pandas",
+      "output": "S12.txt",
+      "seconds": 0.77
+    },
+    {
+      "id": "S13",
+      "section": "Data visualization and insights",
+      "question": "Create a bar plot showing the count of clients by job type.",
+      "approach": "Counted in pandas, sorted so the order is easy to read.",
+      "images": [
+        "clients_by_job.png"
+      ],
+      "function": "plot_jobs",
+      "output": "S13.txt",
+      "seconds": 0.11
+    },
+    {
+      "id": "S14",
+      "section": "Data visualization and insights",
+      "question": "Analyze which month of the year has the highest number of clients contacted, and determine the success rate of the campaign in that month.",
+      "approach": "Group by month of last contact.",
+      "images": [],
+      "function": "busiest_month",
+      "output": "S14.txt",
+      "seconds": 0.11
+    },
+    {
+      "id": "S15",
+      "section": "Data visualization and insights",
+      "question": "Find the average duration of contact for clients who subscribed versus those who did not.",
+      "approach": "Group by outcome.",
+      "images": [],
+      "function": "duration_by_outcome",
+      "output": "S15.txt",
+      "seconds": 0.1
+    },
+    {
+      "id": "S16",
+      "section": "Data visualization and insights",
+      "question": "Calculate the correlation coefficient between 'age' and 'balance' to see if there's any linear relationship between these two variables.",
+      "approach": "Pearson measures a straight-line relationship. Spearman, on ranks, is added because balance has extreme values.",
+      "images": [],
+      "function": "age_balance_correlation",
+      "output": "S16.txt",
+      "seconds": 1.0
+    },
+    {
+      "id": "S17",
+      "section": "Data visualization and insights",
+      "question": "Analyze the proportion of clients with and without a credit default and visualize the count of defaulters and non-defaulters.",
+      "approach": "Counts and shares, then a bar chart.",
+      "images": [
+        "credit_default_counts.png"
+      ],
+      "function": "credit_default",
+      "output": "S17.txt",
+      "seconds": 0.25
+    },
+    {
+      "id": "S18",
+      "section": "Data visualization and insights",
+      "question": "Investigate which contact method ('cellular', 'telephone', etc.) has the highest success rate for term deposit subscriptions.",
+      "approach": "A 95 percent Wilson interval is added, because telephone is a much smaller group than cellular.",
+      "images": [],
+      "function": "contact_success",
+      "output": "S18.txt",
+      "seconds": 0.09
+    },
+    {
+      "id": "S19",
+      "section": "Data visualization and insights",
+      "question": "Calculate the average account balance for different age groups or the most common job types. (Use CREATE TEMPORARY VIEW in Spark SQL to query data using SQL syntax.)",
+      "approach": "Both versions are answered. The view is created with SQL directly over the CSV file.",
+      "images": [],
+      "function": "spark_sql_view",
+      "output": "S19.txt",
+      "seconds": 0.51
+    }
+  ]
+}

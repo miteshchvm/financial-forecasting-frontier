@@ -1,0 +1,120 @@
+{
+  "part": 3,
+  "run_at": "2026-12-22T21:38:16",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "questions": [
+    {
+      "id": "M1",
+      "section": "Data preparation",
+      "question": "Load the bank.csv dataset into a Spark DataFrame. Perform basic exploratory data analysis (EDA) to understand the dataset. Display the schema and the first few rows.",
+      "approach": "The class balance matters most at this stage, because it decides which metrics are useful.",
+      "images": [],
+      "function": "load_and_explore",
+      "output": "M1.txt",
+      "seconds": 4.88
+    },
+    {
+      "id": "M2",
+      "section": "Data preparation",
+      "question": "Handle missing values in the dataset.",
+      "approach": "Three checks: real nulls, the text 'unknown', and pdays of minus 1, which means never contacted before. Nothing is null. 'unknown' stays as its own category, because it carries signal and deleting it would lose most rows. The pdays code becomes a separate flag, was_contacted_before, so the model does not read minus 1 as a number of days.",
+      "images": [],
+      "function": "missing_values",
+      "output": "M2.txt",
+      "seconds": 4.64
+    },
+    {
+      "id": "M3",
+      "section": "Data preparation",
+      "question": "Handle Outliers in the dataset",
+      "approach": "Values outside 1.5 interquartile ranges are counted. They are real customers, not typing errors, so no row is deleted. Balance gets a signed logarithm, which pulls in the long tail and still allows negative balances. The delivered model is a forest of trees, and trees split on order, so extreme values have little effect on it.",
+      "images": [],
+      "function": "outliers",
+      "output": "M3.txt",
+      "seconds": 1.93
+    },
+    {
+      "id": "M4",
+      "section": "Data preparation",
+      "question": "Convert categorical variables to numerical format using StringIndexer or OneHotEncoder.",
+      "approach": "Both are used, one after the other. StringIndexer gives each category a number. OneHotEncoder then turns that number into separate 0/1 columns, so the model does not assume an order between jobs. Both are fitted on training rows only.",
+      "images": [],
+      "function": "encode_categoricals",
+      "output": "M4.txt",
+      "seconds": 3.28
+    },
+    {
+      "id": "M5",
+      "section": "Data preparation",
+      "question": "Create a feature vector using VectorAssembler by combining all feature columns.",
+      "approach": "Eight numeric columns and nine encoded categories. Duration is left out on purpose. The call length is only known when the call is over, so a model used before the call cannot have it.",
+      "images": [],
+      "function": "assemble_features",
+      "output": "M5.txt",
+      "seconds": 0.91
+    },
+    {
+      "id": "M6",
+      "section": "Modelling",
+      "question": "Choose a classification model (e.g., Logistic Regression, Decision Tree Classifier) for predicting the subscription to a term deposit.",
+      "approach": "Random forest. It handles mixed numeric and category columns, finds interactions, and its trees can be trained in parallel. It was chosen by validation PR-AUC among fourteen pre-call candidates from three families. The table is the project's saved comparison.",
+      "images": [],
+      "function": "choose_model",
+      "output": "M6.txt",
+      "seconds": 0.01
+    },
+    {
+      "id": "M7",
+      "section": "Modelling",
+      "question": "Split the data into training and test sets.",
+      "approach": "60 percent training, 20 percent validation, 20 percent test, with the same share of subscribers in each. The validation part sets the decision threshold, so the test part is not used for any choice.",
+      "images": [],
+      "function": "split_data",
+      "output": "M7.txt",
+      "seconds": 0.0
+    },
+    {
+      "id": "M8",
+      "section": "Modelling",
+      "question": "Train the model on the training dataset.",
+      "approach": "One Pipeline holds the encoders, the assembler and the forest, so test rows pass through exactly the same steps.",
+      "images": [],
+      "function": "train_model",
+      "output": "M8.txt",
+      "seconds": 10.82
+    },
+    {
+      "id": "M9",
+      "section": "Modelling",
+      "question": "Evaluate the model on the test dataset using appropriate metrics.",
+      "approach": "ROC-AUC and PR-AUC measure ranking. Precision, recall and F1 use the 0.19 threshold that was set on validation data. The last line compares these scores with the saved metadata of the delivered model.",
+      "images": [],
+      "function": "evaluate_model",
+      "output": "M9.txt",
+      "seconds": 0.93
+    },
+    {
+      "id": "M10",
+      "section": "Modelling",
+      "question": "Perform hyperparameter tuning (using ParamGridBuilder and CrossValidator.)",
+      "approach": "Three-fold cross-validation on the training and validation rows together, scored by PR-AUC. Two models are tuned: the forest over tree count and depth, and logistic regression over its penalty. parallelism=4 fits four models at a time. This was run after the delivered model was fixed, as a check on it. The delivered model was not changed.",
+      "images": [],
+      "function": "cross_validate",
+      "output": "M10.txt",
+      "seconds": 109.82
+    },
+    {
+      "id": "M11",
+      "section": "Modelling",
+      "question": "Analyze the feature importances (if applicable) or coefficients of the model to gain insights into which features are most influential in predicting the outcome.",
+      "approach": "Impurity importance from the forest, with the encoded columns of one variable added together. It shows what the model uses, not what causes a subscription. It also tends to favour numeric columns, which offer more split points.",
+      "images": [
+        "feature_importance.png"
+      ],
+      "function": "feature_importance",
+      "output": "M11.txt",
+      "seconds": 0.27
+    }
+  ]
+}

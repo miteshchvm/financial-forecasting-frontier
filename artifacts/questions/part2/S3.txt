@@ -1,0 +1,11 @@
+clients with balance above 1000: 1481 of 4521
++---+----------+-------+-------+---+
+|age|       job|marital|balance|  y|
++---+----------+-------+-------+---+
+| 30|unemployed|married|   1787| no|
+| 33|  services|married|   4789| no|
+| 35|management| single|   1350| no|
+| 30|management|married|   1476| no|
+| 39|  services|married|   9374| no|
++---+----------+-------+-------+---+
+only showing top 5 rows

@@ -1,0 +1,4 @@
+file system : file:/// (on a cluster: hdfs://namenode:8020)
+mkdirs      : True
+listed      : bank.csv 461474 bytes, replication 1
+size matches source: True

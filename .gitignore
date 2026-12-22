@@ -1,0 +1,35 @@
+# --- Runtime state (regenerated on every run) ---------------------------------
+.runtime/
+.spark_tmp/
+.tools/
+.jupyter/
+*.crc
+models/example_predictions.csv
+streaming/_staging/
+benchmarks/scale_parquet/
+hive_warehouse/**/metastore_db/
+metastore_db/
+derby.log
+spark-warehouse/
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# --- Editors / OS -------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Temporary build output ---------------------------------------------------
+reports/_tmp/
+*.tmp
+~$*

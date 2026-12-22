@@ -1,0 +1,7 @@
+null values in all columns: 0 | duplicate rows: 0
+   column  unknown_rows  share_pct  subscribed_pct
+      job            38        0.8            18.4
+education           187        4.1            10.2
+  contact          1324       29.3             4.6
+ poutcome          3705       82.0             9.1
+pdays = -1 (never contacted): 3705

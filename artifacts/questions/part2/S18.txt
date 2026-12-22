@@ -1,0 +1,4 @@
+  contact  clients  subscribed  subscribed_pct  low_95  high_95
+telephone      301          44           14.62   11.07    19.05
+ cellular     2896         416           14.36   13.13    15.69
+  unknown     1324          61            4.61    3.60     5.87

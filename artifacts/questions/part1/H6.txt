@@ -1,0 +1,9 @@
+counters: {'map_tasks': 4, 'map_output_records': 9042, 'records_after_combiner': 9042}
+10-19	clients=4	mean_age=19.0	mean_balance=393.50
+20-29	clients=478	mean_age=26.7	mean_balance=1063.66
+30-39	clients=1808	mean_age=34.3	mean_balance=1298.15
+40-49	clients=1203	mean_age=44.3	mean_balance=1474.69
+50-59	clients=854	mean_age=54.3	mean_balance=1547.42
+60-69	clients=113	mean_age=62.4	mean_balance=2619.78
+70+	clients=61	mean_age=75.9	mean_balance=3003.23
+ALL	clients=4521	mean_age=41.2	mean_balance=1422.66	pearson_r=0.0838

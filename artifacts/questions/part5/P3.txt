@@ -1,0 +1,15 @@
+job summaries built by each partition: {0: 12, 1: 12, 2: 12, 3: 12} | rows shuffled at most: 48 instead of 4521
+          job  average_balance  clients
+      retired          2319.19      230
+    housemaid          2083.80      112
+   management          1766.93      969
+ entrepreneur          1645.12      168
+      student          1543.82       84
+      unknown          1501.71       38
+self-employed          1392.41      183
+   technician          1331.00      768
+       admin.          1226.74      478
+     services          1103.96      417
+   unemployed          1089.42      128
+  blue-collar          1085.16      946
+largest difference from the DataFrame result: 0.005

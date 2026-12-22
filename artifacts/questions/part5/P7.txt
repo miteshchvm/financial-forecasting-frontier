@@ -1,0 +1,7 @@
+                     samples  mean_cores  peak_cores  mean_jvm_mb  peak_jvm_mb  peak_python_mb
+phase                                                                                         
+idle                       7         0.1         0.2       1587.0       1587.0           162.6
+aggregate 1.8M rows       10         2.9         5.8       1718.9       1731.0           162.7
+train forest              36         3.3         7.5       1538.2       2024.1           162.7
+idle after                 8         0.3         1.0       1419.7       1428.5           162.7
+task slots: 4 | JVM heap limit: 2g | logical CPUs on the machine: 32

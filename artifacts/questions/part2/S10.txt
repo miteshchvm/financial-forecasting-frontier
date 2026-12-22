@@ -1,0 +1,10 @@
++-------------------+-----+
+|job_marital        |count|
++-------------------+-----+
+|blue-collar_married|693  |
+|management_married |557  |
+|technician_married |411  |
+|management_single  |293  |
+|technician_single  |268  |
++-------------------+-----+
+only showing top 5 rows

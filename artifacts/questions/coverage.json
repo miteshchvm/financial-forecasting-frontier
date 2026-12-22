@@ -1,0 +1,404 @@
+[
+  {
+    "id": "H1",
+    "question": "Create a directory in HDFS and transfer the banking dataset from the local system to the HDFS directory.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/H1.txt"
+  },
+  {
+    "id": "H2",
+    "question": "Write a MapReduce program in Python that calculates the average account balance for each job type.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/H2.txt"
+  },
+  {
+    "id": "H3",
+    "question": "Write another MapReduce program that counts the number of individuals with and without a housing loan in each education category.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/H3.txt"
+  },
+  {
+    "id": "H4",
+    "question": "Perform a MapReduce job to determine the number of clients contacted in each month and their subscription status to term deposits ('y' column).",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/H4.txt"
+  },
+  {
+    "id": "H5",
+    "question": "Analyze the average duration of contact (in seconds) per campaign outcome ('poutcome').",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/H5.txt"
+  },
+  {
+    "id": "H6",
+    "question": "Examine the relationship between the age of clients and their balance, and present findings in a summarized form.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/H6.txt"
+  },
+  {
+    "id": "V1",
+    "question": "Create a Hive database named banking_data.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V1.txt"
+  },
+  {
+    "id": "V2",
+    "question": "Define and create a Hive table client_info with appropriate data types for the bank.csv dataset.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V2.txt"
+  },
+  {
+    "id": "V3",
+    "question": "Load the data from the bank.csv file into the client_info table.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V3.txt"
+  },
+  {
+    "id": "V4",
+    "question": "Write a HiveQL query to count the total number of clients in the dataset.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V4.txt"
+  },
+  {
+    "id": "V5",
+    "question": "Display the first 10 rows of the dataset.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V5.txt"
+  },
+  {
+    "id": "V6",
+    "question": "Retrieve all records of clients who are married and have a personal loan.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V6.txt"
+  },
+  {
+    "id": "V7",
+    "question": "List the top 10 clients with the highest balance, displaying their job, marital status, and balance.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V7.txt"
+  },
+  {
+    "id": "V8",
+    "question": "Calculate the average age of clients for each job category.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V8.txt"
+  },
+  {
+    "id": "V9",
+    "question": "Find the total number of clients for each education level who have defaulted on credit.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V9.txt"
+  },
+  {
+    "id": "V10",
+    "question": "Identify the top 5 job categories with the highest average balance and the percentage of clients in each of these job categories who have subscribed to a term deposit.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V10.txt"
+  },
+  {
+    "id": "V11",
+    "question": "Determine the month with the highest number of contacts and the success rate of the campaign in that month (percentage of clients who subscribed to a term deposit).",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V11.txt"
+  },
+  {
+    "id": "V12",
+    "question": "Calculate the correlation between age and balance for the clients.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V12.txt"
+  },
+  {
+    "id": "V13",
+    "question": "Analyze the year-over-year trend in the number of clients contacted.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V13.txt"
+  },
+  {
+    "id": "V14",
+    "question": "Identify any unusual patterns in the average yearly balance across different education levels.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V14.txt"
+  },
+  {
+    "id": "V15",
+    "question": "Analyze the impact of previous campaign outcomes (poutcome) on the current campaign's success. Calculate the subscription rate (to term deposits) for each poutcome category.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V15.txt"
+  },
+  {
+    "id": "V16",
+    "question": "Compare the average contact duration for clients who subscribed and who did not subscribe to a term deposit.",
+    "document": "reports/parts/Part_1_Hadoop_and_Hive.docx",
+    "output": "artifacts/questions/part1/V16.txt"
+  },
+  {
+    "id": "S1",
+    "question": "Load the bank.csv dataset into a Spark DataFrame.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S1.txt"
+  },
+  {
+    "id": "S2",
+    "question": "Perform basic data inspection tasks such as showing the first few rows, printing the schema, and displaying a summary of numerical columns.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S2.txt"
+  },
+  {
+    "id": "S3",
+    "question": "Filter the dataset to include only clients with a balance greater than a certain threshold (e.g., 1000).",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S3.txt"
+  },
+  {
+    "id": "S4",
+    "question": "Extract the month from the 'month' column and create a new column for the quarter of the year.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S4.txt"
+  },
+  {
+    "id": "S5",
+    "question": "Group the data by job type and calculate the average balance and median age for each job category.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S5.txt"
+  },
+  {
+    "id": "S6",
+    "question": "Find the total number of clients for each marital status who have subscribed to a term deposit.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S6.txt"
+  },
+  {
+    "id": "S7",
+    "question": "Write a UDF that categorizes clients into age groups ('<30', '30-60', '>60') and apply it to create a new column age_group.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S7.txt"
+  },
+  {
+    "id": "S8",
+    "question": "Calculate the subscription rate (percentage of clients who subscribed to a term deposit) for each education level.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S8.txt"
+  },
+  {
+    "id": "S9",
+    "question": "Identify the top 3 professions that have the highest loan default rate.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S9.txt"
+  },
+  {
+    "id": "S10",
+    "question": "Concatenate the 'job' and 'marital' columns into a new column 'job_marital'.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S10.txt"
+  },
+  {
+    "id": "S11",
+    "question": "Use string functions to convert the 'contact' column to uppercase.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S11.txt"
+  },
+  {
+    "id": "S12",
+    "question": "Convert the Spark DataFrame to a Pandas DataFrame.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S12.txt"
+  },
+  {
+    "id": "S13",
+    "question": "Create a bar plot showing the count of clients by job type.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S13.txt"
+  },
+  {
+    "id": "S14",
+    "question": "Analyze which month of the year has the highest number of clients contacted, and determine the success rate of the campaign in that month.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S14.txt"
+  },
+  {
+    "id": "S15",
+    "question": "Find the average duration of contact for clients who subscribed versus those who did not.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S15.txt"
+  },
+  {
+    "id": "S16",
+    "question": "Calculate the correlation coefficient between 'age' and 'balance' to see if there's any linear relationship between these two variables.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S16.txt"
+  },
+  {
+    "id": "S17",
+    "question": "Analyze the proportion of clients with and without a credit default and visualize the count of defaulters and non-defaulters.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S17.txt"
+  },
+  {
+    "id": "S18",
+    "question": "Investigate which contact method ('cellular', 'telephone', etc.) has the highest success rate for term deposit subscriptions.",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S18.txt"
+  },
+  {
+    "id": "S19",
+    "question": "Calculate the average account balance for different age groups or the most common job types. (Use CREATE TEMPORARY VIEW in Spark SQL to query data using SQL syntax.)",
+    "document": "reports/parts/Part_2_Spark_EDA.docx",
+    "output": "artifacts/questions/part2/S19.txt"
+  },
+  {
+    "id": "M1",
+    "question": "Load the bank.csv dataset into a Spark DataFrame. Perform basic exploratory data analysis (EDA) to understand the dataset. Display the schema and the first few rows.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M1.txt"
+  },
+  {
+    "id": "M2",
+    "question": "Handle missing values in the dataset.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M2.txt"
+  },
+  {
+    "id": "M3",
+    "question": "Handle Outliers in the dataset",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M3.txt"
+  },
+  {
+    "id": "M4",
+    "question": "Convert categorical variables to numerical format using StringIndexer or OneHotEncoder.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M4.txt"
+  },
+  {
+    "id": "M5",
+    "question": "Create a feature vector using VectorAssembler by combining all feature columns.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M5.txt"
+  },
+  {
+    "id": "M6",
+    "question": "Choose a classification model (e.g., Logistic Regression, Decision Tree Classifier) for predicting the subscription to a term deposit.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M6.txt"
+  },
+  {
+    "id": "M7",
+    "question": "Split the data into training and test sets.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M7.txt"
+  },
+  {
+    "id": "M8",
+    "question": "Train the model on the training dataset.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M8.txt"
+  },
+  {
+    "id": "M9",
+    "question": "Evaluate the model on the test dataset using appropriate metrics.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M9.txt"
+  },
+  {
+    "id": "M10",
+    "question": "Perform hyperparameter tuning (using ParamGridBuilder and CrossValidator.)",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M10.txt"
+  },
+  {
+    "id": "M11",
+    "question": "Analyze the feature importances (if applicable) or coefficients of the model to gain insights into which features are most influential in predicting the outcome.",
+    "document": "reports/parts/Part_3_Predictive_Modelling.docx",
+    "output": "artifacts/questions/part3/M11.txt"
+  },
+  {
+    "id": "T1",
+    "question": "Implement a Spark Streaming application that reads a stream of data simulating real-time bank transactions, with columns such as 'age', 'job', 'balance', 'duration', and 'y', by breaking the bank.csv dataset into smaller chunks.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T1.txt"
+  },
+  {
+    "id": "T2",
+    "question": "Use Spark Streaming to calculate the average account balance and transaction duration, aggregating the data by job category in real-time. Display the aggregated results as they are updated.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T2.txt"
+  },
+  {
+    "id": "T3",
+    "question": "Develop a machine learning model using the historical data from the \"bank.csv\" dataset to predict whether a client will subscribe to a term deposit ('y'). You may choose any classification algorithm.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T3.txt"
+  },
+  {
+    "id": "T4",
+    "question": "Integrate the trained model into the Spark Streaming application. Use the model to make real-time predictions as new transaction data is streamed. Ensure that each incoming transaction is accompanied by a prediction of whether the client will subscribe to a term deposit.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T4.txt"
+  },
+  {
+    "id": "T5",
+    "question": "Implement window operations in your Spark Streaming application to analyze trends over different time windows (e.g., 10 seconds, 1 minute). Calculate and display the count of transactions and the average balance within these windows.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T5.txt"
+  },
+  {
+    "id": "T6",
+    "question": "Write a brief analysis of the trends observed in the streaming data. Discuss any interesting patterns or anomalies detected in the transaction count or average balance over the specified windows.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T6.txt"
+  },
+  {
+    "id": "T7",
+    "question": "Modify your Spark Streaming application to handle late and out-of-order data using watermarking. Explain your approach and how it improves the accuracy of real-time analytics.",
+    "document": "reports/parts/Part_4_Real_Time_Transactions.docx",
+    "output": "artifacts/questions/part4/T7.txt"
+  },
+  {
+    "id": "P1",
+    "question": "Load the \"bank.csv\" dataset into a Spark DataFrame and inspect the first few rows.",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P1.txt"
+  },
+  {
+    "id": "P2",
+    "question": "Implement a method to divide the dataset into smaller partitions for parallel processing. What strategy did you use for partitioning, and why?",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P2.txt"
+  },
+  {
+    "id": "P3",
+    "question": "Identify and calculate the average balance for each job category in the \"bank.csv\" dataset. Use parallel processing to perform this calculation. Describe your approach and the results.",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P3.txt"
+  },
+  {
+    "id": "P4",
+    "question": "Perform a parallel operation to identify the top 5 age groups in the dataset that have the highest loan amounts. Explain your methodology and present your findings.",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P4.txt"
+  },
+  {
+    "id": "P5",
+    "question": "Choose a classification model to predict whether a client will subscribe to a term deposit (target variable 'y'). Briefly explain why you selected this model.",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P5.txt"
+  },
+  {
+    "id": "P6",
+    "question": "Partition the dataset into training and testing sets and train your model on these partitions. Discuss any challenges you faced in parallelizing the training process and how you addressed them.",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P6.txt"
+  },
+  {
+    "id": "P7",
+    "question": "Implement resource monitoring during data processing and model training. What observations did you make regarding CPU and memory usage?",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P7.txt"
+  },
+  {
+    "id": "P8",
+    "question": "Manage multiple parallel tasks, such as different preprocessing tasks. How did you ensure the effective management of these tasks?",
+    "document": "reports/parts/Part_5_Data_Parallelism.docx",
+    "output": "artifacts/questions/part5/P8.txt"
+  }
+]

@@ -1,0 +1,7 @@
++---------+-------------+-----+
+|  contact|contact_upper|count|
++---------+-------------+-----+
+|telephone|    TELEPHONE|  301|
+|  unknown|      UNKNOWN| 1324|
+| cellular|     CELLULAR| 2896|
++---------+-------------+-----+

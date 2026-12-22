@@ -1,0 +1,4 @@
+split,rows,subscribers,non_subscribers,positive_rate
+train,2713,313,2400,0.1154
+validation,904,104,800,0.115
+test,904,104,800,0.115

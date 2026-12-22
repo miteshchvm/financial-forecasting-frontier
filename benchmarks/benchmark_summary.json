@@ -1,0 +1,41 @@
+{
+  "workload": "groupBy(job, education, marital, month, poutcome, contact) over 1.81M rows: count, sum/avg/stddev balance, avg/stddev duration, countDistinct(day, campaign), sum(y=yes), min/max age; filter n > 100; order by balance; collect",
+  "source_rows": 45211,
+  "replicates": 40,
+  "total_rows": 1808440,
+  "repeats": 7,
+  "timing": "median of interleaved repeats; warm-up run discarded; Spark AQE disabled",
+  "available_cores_local4": 4,
+  "local4_median_seconds": {
+    "1": 1.302,
+    "2": 0.963,
+    "4": 0.646,
+    "8": 0.779,
+    "16": 1.058
+  },
+  "local4_speedup": {
+    "1": 1.0,
+    "2": 1.35,
+    "4": 2.01,
+    "8": 1.67,
+    "16": 1.23
+  },
+  "local1_median_seconds": {
+    "1": 1.585,
+    "2": 1.517,
+    "4": 1.965,
+    "8": 2.474
+  },
+  "local1_speedup": {
+    "1": 1.0,
+    "2": 1.04,
+    "4": 0.81,
+    "8": 0.64
+  },
+  "speedup_1_to_4_partitions_local4": 2.02,
+  "slowdown_16_vs_4_partitions_local4": 1.64,
+  "speedup_local4_vs_local1_at_4_partitions": 3.04,
+  "speedup_local4_vs_local1_at_8_partitions": 3.18,
+  "runtime_seconds_total": 12.29,
+  "caveat": "Shared Windows PC, Spark limited to the cores in local[n]; other programs ran at the same time. Medians of 7 interleaved runs; absolute times are environment-specific, the shape of the curve is the finding."
+}

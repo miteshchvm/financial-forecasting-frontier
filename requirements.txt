@@ -1,0 +1,33 @@
+# Module 7: Financial Forecasting Frontier: Distributed ML
+# Tested on Windows 11 with Python 3.13.5 and OpenJDK 25.0.5.1 (JAVA_HOME set).
+# Spark 4.3.0 requires Java 17+ (tested with 25) and Python 3.11+.
+# Install with:  python -m pip install -r requirements.txt
+
+# --- Distributed engine -------------------------------------------------------
+pyspark==4.3.0
+py4j==0.10.9.9
+
+# --- Data / analysis ----------------------------------------------------------
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+
+# --- Notebook execution -------------------------------------------------------
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+jupyter_client==8.10.0
+
+# --- Word, PowerPoint and PDF files ------------------------------------------
+python-docx==1.2.0
+python-pptx==1.0.2
+lxml==6.2.1
+pillow==13.0.0
+pypdf==7.4.2
+
+# Optional: PyArrow >= 18 accelerates Spark <-> pandas conversion. It is NOT
+# required; this project's runs used Spark's non-Arrow fallback. Uncomment if
+# you want faster toPandas() calls:
+# pyarrow==21.0.0

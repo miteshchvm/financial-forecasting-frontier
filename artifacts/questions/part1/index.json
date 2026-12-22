@@ -1,0 +1,228 @@
+{
+  "part": 1,
+  "run_at": "2026-12-22T21:21:59",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "questions": [
+    {
+      "id": "H1",
+      "section": "Hadoop",
+      "question": "Create a directory in HDFS and transfer the banking dataset from the local system to the HDFS directory.",
+      "approach": "On a cluster this is two shell commands: hdfs dfs -mkdir and hdfs dfs -put (hadoop/01_load_to_hdfs.sh). No HDFS daemon was available here, so the same two operations were run through Hadoop's own FileSystem API, the class behind those commands, against a local file system. The printed URI shows file:, not hdfs:.",
+      "images": [],
+      "function": "ingest_with_hadoop_filesystem",
+      "output": "H1.txt",
+      "seconds": 0.79
+    },
+    {
+      "id": "H2",
+      "section": "Hadoop",
+      "question": "Write a MapReduce program in Python that calculates the average account balance for each job type.",
+      "approach": "The mapper emits job, balance and a count of one. The combiner and reducer add sums and counts, and only the final reducer divides. Averaging partial averages would give a wrong answer. The mapper and reducer are ordinary Hadoop Streaming scripts. They were run locally as separate processes over four input splits, with a sort in between. No HDFS or YARN daemon was running. hadoop/05_run_mapreduce_cluster.sh submits the same files to a cluster.",
+      "images": [],
+      "function": "mapreduce_balance_by_job",
+      "output": "H2.txt",
+      "seconds": 0.34
+    },
+    {
+      "id": "H3",
+      "section": "Hadoop",
+      "question": "Write another MapReduce program that counts the number of individuals with and without a housing loan in each education category.",
+      "approach": "A composite key, education plus housing flag, turns this into a word count. The mapper and reducer are ordinary Hadoop Streaming scripts. They were run locally as separate processes over four input splits, with a sort in between. No HDFS or YARN daemon was running. hadoop/05_run_mapreduce_cluster.sh submits the same files to a cluster.",
+      "images": [],
+      "function": "mapreduce_housing_by_education",
+      "output": "H3.txt",
+      "seconds": 0.24
+    },
+    {
+      "id": "H4",
+      "section": "Hadoop",
+      "question": "Perform a MapReduce job to determine the number of clients contacted in each month and their subscription status to term deposits ('y' column).",
+      "approach": "Same pattern with month plus outcome as the key. Each row of bank.csv is one client, so the counts are clients by the month of their last contact. The mapper and reducer are ordinary Hadoop Streaming scripts. They were run locally as separate processes over four input splits, with a sort in between. No HDFS or YARN daemon was running. hadoop/05_run_mapreduce_cluster.sh submits the same files to a cluster.",
+      "images": [],
+      "function": "mapreduce_contacts_by_month",
+      "output": "H4.txt",
+      "seconds": 0.21
+    },
+    {
+      "id": "H5",
+      "section": "Hadoop",
+      "question": "Analyze the average duration of contact (in seconds) per campaign outcome ('poutcome').",
+      "approach": "The averaging reducer from the first job is reused; only the mapper changes. The mapper and reducer are ordinary Hadoop Streaming scripts. They were run locally as separate processes over four input splits, with a sort in between. No HDFS or YARN daemon was running. hadoop/05_run_mapreduce_cluster.sh submits the same files to a cluster.",
+      "images": [],
+      "function": "mapreduce_duration_by_poutcome",
+      "output": "H5.txt",
+      "seconds": 0.2
+    },
+    {
+      "id": "H6",
+      "section": "Hadoop",
+      "question": "Examine the relationship between the age of clients and their balance, and present findings in a summarized form.",
+      "approach": "The mapper emits the sums that a mean and a Pearson correlation need, once under a ten-year age band and once under ALL. The correlation is therefore computed in one pass, without collecting raw rows. The mapper and reducer are ordinary Hadoop Streaming scripts. They were run locally as separate processes over four input splits, with a sort in between. No HDFS or YARN daemon was running. hadoop/05_run_mapreduce_cluster.sh submits the same files to a cluster.",
+      "images": [],
+      "function": "mapreduce_age_balance",
+      "output": "H6.txt",
+      "seconds": 0.17
+    },
+    {
+      "id": "V1",
+      "section": "Hive",
+      "question": "Create a Hive database named banking_data.",
+      "approach": "HiveQL run through Spark's Hive catalog with an embedded Derby metastore. The same statements work in Beeline.",
+      "images": [],
+      "function": "hive_create_database",
+      "output": "V1.txt",
+      "seconds": 4.0
+    },
+    {
+      "id": "V2",
+      "section": "Hive",
+      "question": "Define and create a Hive table client_info with appropriate data types for the bank.csv dataset.",
+      "approach": "The file has a header, semicolons and quoted text. OpenCSVSerde parses that but returns every column as a string. So a raw staging table reads the file as it is, and client_info holds the typed columns. Counts and amounts are INT, categories are STRING.",
+      "images": [],
+      "function": "hive_create_tables",
+      "output": "V2.txt",
+      "seconds": 1.08
+    },
+    {
+      "id": "V3",
+      "section": "Hive",
+      "question": "Load the data from the bank.csv file into the client_info table.",
+      "approach": "LOAD DATA copies the file into the staging table. INSERT ... SELECT drops the header line and casts the numbers. A cast that fails would produce NULL, so the check counts NULLs after loading.",
+      "images": [],
+      "function": "hive_load_data",
+      "output": "V3.txt",
+      "seconds": 2.58
+    },
+    {
+      "id": "V4",
+      "section": "Hive",
+      "question": "Write a HiveQL query to count the total number of clients in the dataset.",
+      "approach": "One row is one client.",
+      "images": [],
+      "function": "hive_count_clients",
+      "output": "V4.txt",
+      "seconds": 0.14
+    },
+    {
+      "id": "V5",
+      "section": "Hive",
+      "question": "Display the first 10 rows of the dataset.",
+      "approach": "LIMIT without ORDER BY returns any ten rows. Here the table is one small file, so they match the top of bank.csv.",
+      "images": [],
+      "function": "hive_first_rows",
+      "output": "V5.txt",
+      "seconds": 0.18
+    },
+    {
+      "id": "V6",
+      "section": "Hive",
+      "question": "Retrieve all records of clients who are married and have a personal loan.",
+      "approach": "Two equality filters. The full result is saved as married_with_personal_loan.csv; the first ten rows are shown.",
+      "images": [],
+      "function": "hive_married_with_loan",
+      "output": "V6.txt",
+      "seconds": 0.41
+    },
+    {
+      "id": "V7",
+      "section": "Hive",
+      "question": "List the top 10 clients with the highest balance, displaying their job, marital status, and balance.",
+      "approach": "A global sort with a limit.",
+      "images": [],
+      "function": "hive_top_balances",
+      "output": "V7.txt",
+      "seconds": 0.16
+    },
+    {
+      "id": "V8",
+      "section": "Hive",
+      "question": "Calculate the average age of clients for each job category.",
+      "approach": "GROUP BY job.",
+      "images": [],
+      "function": "hive_average_age_by_job",
+      "output": "V8.txt",
+      "seconds": 0.34
+    },
+    {
+      "id": "V9",
+      "section": "Hive",
+      "question": "Find the total number of clients for each education level who have defaulted on credit.",
+      "approach": "The rate is added next to the count, because the education groups differ in size.",
+      "images": [],
+      "function": "hive_defaults_by_education",
+      "output": "V9.txt",
+      "seconds": 0.26
+    },
+    {
+      "id": "V10",
+      "section": "Hive",
+      "question": "Identify the top 5 job categories with the highest average balance and the percentage of clients in each of these job categories who have subscribed to a term deposit.",
+      "approach": "Both measures come from one pass, then the five highest balances are kept.",
+      "images": [],
+      "function": "hive_top_jobs",
+      "output": "V10.txt",
+      "seconds": 0.25
+    },
+    {
+      "id": "V11",
+      "section": "Hive",
+      "question": "Determine the month with the highest number of contacts and the success rate of the campaign in that month (percentage of clients who subscribed to a term deposit).",
+      "approach": "Clients are counted by month of last contact. The campaign column is also summed, because one client can receive several calls. Both measures are shown so the answer does not depend on the definition.",
+      "images": [],
+      "function": "hive_busiest_month",
+      "output": "V11.txt",
+      "seconds": 0.16
+    },
+    {
+      "id": "V12",
+      "section": "Hive",
+      "question": "Calculate the correlation between age and balance for the clients.",
+      "approach": "Hive's built-in CORR gives the Pearson coefficient.",
+      "images": [],
+      "function": "hive_correlation",
+      "output": "V12.txt",
+      "seconds": 0.14
+    },
+    {
+      "id": "V13",
+      "section": "Hive",
+      "question": "Analyze the year-over-year trend in the number of clients contacted.",
+      "approach": "bank.csv has no year column and is a random sample, so it cannot answer this. The full file, bank-full.csv, is documented by its authors as ordered by date from May 2008 to November 2010. The year can be rebuilt from that order: when the month steps backwards, a new year has begun. That happens exactly twice, which matches the documented period. The year is therefore inferred, not recorded.",
+      "images": [],
+      "function": "hive_year_over_year",
+      "output": "V13.txt",
+      "seconds": 1.93
+    },
+    {
+      "id": "V14",
+      "section": "Hive",
+      "question": "Identify any unusual patterns in the average yearly balance across different education levels.",
+      "approach": "The mean is compared with the median and with a mean that leaves out the top one percent of balances. A large gap between them means a few accounts drive the average.",
+      "images": [],
+      "function": "hive_balance_anomalies",
+      "output": "V14.txt",
+      "seconds": 0.37
+    },
+    {
+      "id": "V15",
+      "section": "Hive",
+      "question": "Analyze the impact of previous campaign outcomes (poutcome) on the current campaign's success. Calculate the subscription rate (to term deposits) for each poutcome category.",
+      "approach": "A rate per group. The group size is shown because 'success' is small.",
+      "images": [],
+      "function": "hive_poutcome_effect",
+      "output": "V15.txt",
+      "seconds": 0.16
+    },
+    {
+      "id": "V16",
+      "section": "Hive",
+      "question": "Compare the average contact duration for clients who subscribed and who did not subscribe to a term deposit.",
+      "approach": "Mean and median, because call length is right-skewed.",
+      "images": [],
+      "function": "hive_duration_by_outcome",
+      "output": "V16.txt",
+      "seconds": 0.24
+    }
+  ]
+}

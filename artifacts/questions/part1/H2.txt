@@ -1,0 +1,14 @@
+counters: {'map_tasks': 4, 'map_output_records': 4521, 'records_after_combiner': 48}
+job	average_balance	clients
+admin.	1226.74	478
+blue-collar	1085.16	946
+entrepreneur	1645.12	168
+housemaid	2083.80	112
+management	1766.93	969
+retired	2319.19	230
+self-employed	1392.41	183
+services	1103.96	417
+student	1543.82	84
+technician	1331.00	768
+unemployed	1089.42	128
+unknown	1501.71	38

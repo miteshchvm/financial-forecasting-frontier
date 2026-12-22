@@ -1,0 +1,2 @@
+last stage: VectorAssembler | inputs: ['age', 'balance', 'day', 'campaign', 'pdays', 'previous', 'balance_log', 'was_contacted_before', 'job_ohe', 'marital_ohe', 'education_ohe', 'default_ohe', 'housing_ohe', 'loan_ohe', 'contact_ohe', 'month_ohe', 'poutcome_ohe']
+vector length: 61 | non-zero entries in the first row: 17

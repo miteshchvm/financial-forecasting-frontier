@@ -1,0 +1,15 @@
+              model                           settings  cv_pr_auc  sd_over_folds
+      random forest           numTrees=300, maxDepth=6     0.3531         0.0383
+      random forest           numTrees=100, maxDepth=6     0.3497         0.0244
+      random forest          numTrees=100, maxDepth=10     0.3464         0.0270
+      random forest          numTrees=300, maxDepth=10     0.3457         0.0318
+      random forest          numTrees=100, maxDepth=12     0.3455         0.0297
+      random forest          numTrees=300, maxDepth=12     0.3410         0.0316
+logistic regression regParam=0.05, elasticNetParam=0.5     0.3320         0.0589
+logistic regression regParam=0.05, elasticNetParam=0.0     0.3315         0.0352
+logistic regression regParam=0.01, elasticNetParam=0.0     0.3314         0.0322
+logistic regression  regParam=0.2, elasticNetParam=0.0     0.3304         0.0396
+logistic regression regParam=0.01, elasticNetParam=0.5     0.3272         0.0291
+logistic regression  regParam=0.2, elasticNetParam=0.5     0.1153         0.0084
+best random forest, refitted on all 3617 rows: test AUC 0.7657, test PR-AUC 0.3728
+best logistic regression, refitted on all 3617 rows: test AUC 0.6640, test PR-AUC 0.2589

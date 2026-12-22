@@ -1,0 +1,4 @@
+                                 model  val_pr_auc  val_auc  test_pr_auc  test_auc
+     RF pre-call (300 trees, depth 10)      0.4027   0.7591       0.3793    0.7744
+GBT pre-call (100 iterations, depth 4)      0.3636   0.7325       0.4211    0.7698
+                LR pre-call (reg=0.20)      0.3578   0.7131       0.3679    0.7612

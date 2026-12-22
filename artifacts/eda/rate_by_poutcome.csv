@@ -1,0 +1,5 @@
+poutcome,clients,subscribers,subscribe_rate
+success,129,83,0.6434
+other,197,38,0.1929
+failure,490,63,0.1286
+unknown,3705,337,0.091

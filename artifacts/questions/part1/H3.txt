@@ -1,0 +1,10 @@
+counters: {'map_tasks': 4, 'map_output_records': 4521, 'records_after_combiner': 32}
+education|housing	clients
+primary|housing=no	295
+primary|housing=yes	383
+secondary|housing=no	876
+secondary|housing=yes	1430
+tertiary|housing=no	687
+tertiary|housing=yes	663
+unknown|housing=no	104
+unknown|housing=yes	83

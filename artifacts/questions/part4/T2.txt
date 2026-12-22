@@ -1,0 +1,25 @@
+after micro-batch 1 (110 transactions so far)
+        job  transactions  avg_balance  avg_duration_sec
+blue-collar            26        730.4             266.3
+ management            23       1142.5             255.0
+ technician            18       1654.4             232.1
+     admin.             9       2855.1             230.9
+ unemployed             8        289.6             198.5 
+
+after micro-batch 5 (495 transactions so far)
+        job  transactions  avg_balance  avg_duration_sec
+ management           107       1768.6             238.6
+blue-collar           105       1052.9             263.0
+ technician            80       1197.9             250.5
+     admin.            56       1220.2             213.2
+   services            46       1063.8             275.0 
+
+after micro-batch 9 (904 transactions so far)
+        job  transactions  avg_balance  avg_duration_sec
+ management           195       1795.2             252.3
+blue-collar           180       1146.6             264.7
+ technician           152       1361.0             229.5
+     admin.            99       1223.2             242.2
+   services            81        982.0             248.1 
+
+largest difference between the stream and a batch query: 0.045 (rounding only)

@@ -1,0 +1,10 @@
+job labels in index order: ['management', 'blue-collar', 'technician', 'admin.', 'services', 'retired', 'self-employed', 'entrepreneur', 'unemployed', 'housemaid', 'student', 'unknown']
++-------------+-------+--------------+--------+-----------+-------------+
+|job          |job_idx|job_ohe       |marital |marital_idx|marital_ohe  |
++-------------+-------+--------------+--------+-----------+-------------+
+|self-employed|6.0    |(13,[6],[1.0])|married |0.0        |(4,[0],[1.0])|
+|admin.       |3.0    |(13,[3],[1.0])|single  |1.0        |(4,[1],[1.0])|
+|retired      |5.0    |(13,[5],[1.0])|married |0.0        |(4,[0],[1.0])|
+|services     |4.0    |(13,[4],[1.0])|divorced|2.0        |(4,[2],[1.0])|
++-------------+-------+--------------+--------+-----------+-------------+
+only showing top 4 rows

@@ -1,0 +1,102 @@
+{
+  "project": "Financial Forecasting Frontier: Distributed ML",
+  "author": "Mitesh Chavan",
+  "date": "December 2026",
+  "model": "RF pre-call (300 trees, depth 10)",
+  "family": "Random Forest",
+  "library": "Spark MLlib 4.3.0 (PySpark PipelineModel)",
+  "target": "y = 'yes' (client subscribes to a term deposit)",
+  "prediction_scope": "pre-call: duration excluded; day/month/campaign are assumed known at scoring time",
+  "features": {
+    "numeric": [
+      "age",
+      "balance",
+      "day",
+      "campaign",
+      "pdays",
+      "previous",
+      "balance_log",
+      "was_contacted_before"
+    ],
+    "categorical": [
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "month",
+      "poutcome"
+    ],
+    "excluded": [
+      "duration",
+      "duration_log"
+    ],
+    "derived": [
+      "balance_log = sign(balance)*log1p(|balance|)",
+      "was_contacted_before = 1 if pdays != -1 else 0"
+    ]
+  },
+  "params": {
+    "numTrees": 300,
+    "maxDepth": 10
+  },
+  "seed": 42,
+  "split": {
+    "train": 2713,
+    "validation": 904,
+    "test": 904,
+    "stratified": true,
+    "ratio": "60/20/20"
+  },
+  "selection_rule": "highest validation PR-AUC among deployable (pre-call) models; tie-break validation AUC",
+  "threshold": 0.19,
+  "threshold_rule": "maximise F1 on the validation split; applied unchanged to the test split",
+  "metrics": {
+    "validation": {
+      "val_auc": 0.7591,
+      "val_pr_auc": 0.4027,
+      "val_precision": 0.4312,
+      "val_recall": 0.4519,
+      "val_f1": 0.4413
+    },
+    "test": {
+      "auc": 0.7744,
+      "pr_auc": 0.3793,
+      "accuracy": 0.8695,
+      "precision": 0.4352,
+      "recall": 0.4519,
+      "f1": 0.4434,
+      "tn": 739.0,
+      "fp": 61.0,
+      "fn": 57.0,
+      "tp": 47.0
+    },
+    "test_at_default_0.5": {
+      "accuracy": 0.8927,
+      "precision": 0.6522,
+      "recall": 0.1442,
+      "f1": 0.2362
+    }
+  },
+  "postcall_reference": {
+    "note": "Models that include duration are not deployable; they quantify post-call leakage.",
+    "best_postcall": {
+      "model": "LR post-call (+duration, reg=0.05)",
+      "val_auc": 0.8836,
+      "val_pr_auc": 0.4927,
+      "test_auc": 0.8971,
+      "test_pr_auc": 0.5338,
+      "test_f1": 0.5495
+    }
+  },
+  "load_usage": "pyspark.ml.PipelineModel.load('models/best_model').transform(df_with_same_columns)",
+  "environment": {
+    "python": "3.13.5",
+    "pyspark": "4.3.0",
+    "java": "OpenJDK 25.0.5.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

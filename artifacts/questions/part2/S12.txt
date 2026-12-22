@@ -1,0 +1,7 @@
+pandas DataFrame (4521, 19)
+ age         job marital  balance  y age_group         job_marital
+  30  unemployed married     1787 no     30-60  unemployed_married
+  33    services married     4789 no     30-60    services_married
+  35  management  single     1350 no     30-60   management_single
+  30  management married     1476 no     30-60  management_married
+  59 blue-collar married        0 no     30-60 blue-collar_married

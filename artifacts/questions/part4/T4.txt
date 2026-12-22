@@ -1,0 +1,19 @@
+micro-batch 0: 110 transactions, 9 predicted yes
+             event_time  age         job  balance  y  probability_yes predicted_y
+2026-12-01 09:00:00.095   36 blue-collar      973 no           0.0308          no
+2026-12-01 09:00:00.705   32  management     1731 no           0.0692          no
+2026-12-01 09:00:00.972   31  management       62 no           0.0875          no
+2026-12-01 09:00:01.157   44  technician     1146 no           0.0963          no
+2026-12-01 09:00:01.192   25 blue-collar     -350 no           0.0458          no 
+
+micro-batch 1: 102 transactions, 12 predicted yes
+             event_time  age         job  balance  y  probability_yes predicted_y
+2026-12-01 09:00:20.050   48    services     1499 no           0.1226          no
+2026-12-01 09:00:20.085   41  technician        0 no           0.0964          no
+2026-12-01 09:00:20.624   31 blue-collar     1545 no           0.0814          no
+2026-12-01 09:00:20.958   32  management      474 no           0.1138          no
+2026-12-01 09:00:21.162   35      admin.        0 no           0.0971          no 
+
+transactions scored: 904 | without a prediction: 0
+stream scores: {'auc': 0.7744, 'pr_auc': 0.3793, 'accuracy': 0.8695, 'precision': 0.4352, 'recall': 0.4519, 'f1': 0.4434, 'tn': 739, 'fp': 61, 'fn': 57, 'tp': 47}
+saved batch test scores: {'auc': 0.7744, 'pr_auc': 0.3793, 'precision': 0.4352, 'recall': 0.4519, 'f1': 0.4434}

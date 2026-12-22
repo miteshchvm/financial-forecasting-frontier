@@ -1,0 +1,17 @@
+month                   0.1574
+poutcome                0.1457
+age                     0.0975
+job                     0.0871
+day                     0.0782
+balance                 0.0773
+balance_log             0.0611
+contact                 0.0427
+education               0.0426
+pdays                   0.0401
+marital                 0.0385
+campaign                0.0350
+housing                 0.0326
+previous                0.0323
+loan                    0.0165
+was_contacted_before    0.0093
+default                 0.0062

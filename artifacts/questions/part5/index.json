@@ -1,0 +1,90 @@
+{
+  "part": 5,
+  "run_at": "2026-12-22T21:34:05",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "questions": [
+    {
+      "id": "P1",
+      "section": "Data preparation and partitioning",
+      "question": "Load the \"bank.csv\" dataset into a Spark DataFrame and inspect the first few rows.",
+      "approach": "The file is 461 KB, so Spark reads it as one partition. That is the problem the next step solves.",
+      "images": [],
+      "function": "load_data",
+      "output": "P1.txt",
+      "seconds": 4.5
+    },
+    {
+      "id": "P2",
+      "section": "Data preparation and partitioning",
+      "question": "Implement a method to divide the dataset into smaller partitions for parallel processing. What strategy did you use for partitioning, and why?",
+      "approach": "Two strategies are compared. repartition(4) spreads rows evenly, one partition per core. repartition(4, 'job') puts all rows of one job together, which suits work grouped by job, but the jobs differ a lot in size. The even split is used from here on, because a stage is only as fast as its largest partition.",
+      "images": [],
+      "function": "partition_data",
+      "output": "P2.txt",
+      "seconds": 2.29
+    },
+    {
+      "id": "P3",
+      "section": "Data analysis and processing in parallel",
+      "question": "Identify and calculate the average balance for each job category in the \"bank.csv\" dataset. Use parallel processing to perform this calculation. Describe your approach and the results.",
+      "approach": "Written with the RDD API so the parallel steps are visible. Each partition builds its own (sum, count) per job, and only those small summaries are shuffled and added. The DataFrame version does the same internally, and the results are compared.",
+      "images": [],
+      "function": "average_balance",
+      "output": "P3.txt",
+      "seconds": 28.73
+    },
+    {
+      "id": "P4",
+      "section": "Data analysis and processing in parallel",
+      "question": "Perform a parallel operation to identify the top 5 age groups in the dataset that have the highest loan amounts. Explain your methodology and present your findings.",
+      "approach": "bank.csv has no loan amount. The loan column only says yes or no for a personal loan, so the question cannot be answered as written. The nearest measure is used instead: the number of clients with a personal loan in each ten-year age group, with the share as a second column. The counts are built inside each partition and then merged with reduceByKey.",
+      "images": [],
+      "function": "loans_by_age_group",
+      "output": "P4.txt",
+      "seconds": 11.35
+    },
+    {
+      "id": "P5",
+      "section": "Model training on partitioned data",
+      "question": "Choose a classification model to predict whether a client will subscribe to a term deposit (target variable 'y'). Briefly explain why you selected this model.",
+      "approach": "Random forest, the same model as in the predictive modelling part. Its trees do not depend on each other, so many can be trained at once. Boosted trees must be built one after the other, which leaves less to run in parallel.",
+      "images": [],
+      "function": "choose_model",
+      "output": "P5.txt",
+      "seconds": 0.08
+    },
+    {
+      "id": "P6",
+      "section": "Model training on partitioned data",
+      "question": "Partition the dataset into training and testing sets and train your model on these partitions. Discuss any challenges you faced in parallelizing the training process and how you addressed them.",
+      "approach": "The split is the project's stratified one. The same forest is trained on 1, 2, 4, 8 and 16 partitions of the training rows. Each time is the median of three fits, after one warm-up fit.",
+      "images": [],
+      "function": "train_on_partitions",
+      "output": "P6.txt",
+      "seconds": 171.45
+    },
+    {
+      "id": "P7",
+      "section": "Resource monitoring and management",
+      "question": "Implement resource monitoring during data processing and model training. What observations did you make regarding CPU and memory usage?",
+      "approach": "A background thread reads CPU and memory four times per second with psutil. It adds up this Python process and the Spark JVM below it, so other programs on the machine are not counted. CPU is shown as cores in use. Spark was started with four task slots.",
+      "images": [
+        "resource_usage.png"
+      ],
+      "function": "monitor_resources",
+      "output": "P7.txt",
+      "seconds": 17.18
+    },
+    {
+      "id": "P8",
+      "section": "Task management and scheduling",
+      "question": "Manage multiple parallel tasks, such as different preprocessing tasks. How did you ensure the effective management of these tasks?",
+      "approach": "Four preprocessing jobs are submitted first one after the other, then from four threads. Spark's FAIR scheduler shares the task slots between them, and each thread uses its own pool, so a long job cannot block a short one. Each result is collected through its future, which raises any error instead of hiding it. The median of three runs is reported.",
+      "images": [],
+      "function": "parallel_tasks",
+      "output": "P8.txt",
+      "seconds": 5.95
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+age_group  personal_loans  loan_share_pct  housing_loan_share_pct  clients
+    30-39             271            15.0                    63.6     1808
+    40-49             184            15.3                    60.3     1203
+    50-59             160            18.7                    44.0      854
+    20-29              68            14.2                    59.0      478
+    60-69               8             7.1                    20.4      113

@@ -1,0 +1,10 @@
+  column  lower_fence  upper_fence  outside  share_pct
+     age          9.0         73.0       38        0.8
+ balance      -2047.5       3596.5      506       11.2
+campaign         -2.0          6.0      318        7.0
+previous          0.0          0.0      816       18.0
++------------+----------------+
+|skew_balance|skew_balance_log|
++------------+----------------+
+|        6.59|           -1.57|
++------------+----------------+

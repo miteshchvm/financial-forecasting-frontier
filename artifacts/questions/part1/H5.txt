@@ -1,0 +1,6 @@
+counters: {'map_tasks': 4, 'map_output_records': 4521, 'records_after_combiner': 16}
+poutcome	average_duration_seconds	clients
+failure	254.38	490
+other	273.83	197
+success	338.64	129
+unknown	262.10	3705

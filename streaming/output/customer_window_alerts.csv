@@ -1,0 +1,36 @@
+window_start,window_end,customer_id,txn_count,window_amount,max_amount,avg_amount,max_device_risk,domestic_txns,foreign_txns,any_new_device,is_high_value,is_velocity,is_rapid_drain,is_takeover_risk,is_geo_anomaly,alert,risk_score,alert_reasons
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C120,3,3150.54,1962.53,1050.18,0.937,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C263,3,3654.6,2084.91,1218.2,0.945,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C287,4,2743.09,875.91,685.77,0.118,4,0,0,False,True,True,False,False,True,0.727,velocity; rapid_drain
+2026-11-30 09:10:00+00:00,2026-11-30 09:15:00,C262,2,1020.17,946.86,510.09,0.269,1,1,0,False,False,False,False,True,True,0.548,geo_anomaly
+2026-11-30 09:20:00+00:00,2026-11-30 09:25:00,C012,2,6198.05,6090.8,3099.03,0.175,2,0,0,True,False,True,False,False,True,0.808,high_value; rapid_drain
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C158,2,4033.76,3941.94,2016.88,0.125,2,0,0,True,False,True,False,False,True,0.798,high_value; rapid_drain
+2026-11-30 09:25:00+00:00,2026-11-30 09:30:00,C209,3,3669.29,2294.35,1223.1,0.899,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C152,4,3288.1,878.33,822.03,0.14,4,0,0,False,True,True,False,False,True,0.731,velocity; rapid_drain
+2026-11-30 09:10:00+00:00,2026-11-30 09:15:00,C168,2,3328.6,3216.65,1664.3,0.161,2,0,0,True,False,True,False,False,True,0.805,high_value; rapid_drain
+2026-11-30 09:00:00+00:00,2026-11-30 09:05:00,C251,3,1003.14,935.35,334.38,0.152,2,1,0,False,False,False,False,True,True,0.56,geo_anomaly
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C213,4,2705.7,784.42,676.43,0.225,4,0,1,False,True,True,False,False,True,0.725,velocity; rapid_drain
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C277,2,4364.79,4236.2,2182.4,0.18,2,0,0,True,False,True,False,False,True,0.809,high_value; rapid_drain
+2026-11-30 09:00:00+00:00,2026-11-30 09:05:00,C143,2,938.43,912.9,469.22,0.308,1,1,0,False,False,False,False,True,True,0.54,geo_anomaly
+2026-11-30 09:00:00+00:00,2026-11-30 09:05:00,C028,2,5289.06,5222.21,2644.53,0.259,2,0,1,True,False,True,False,False,True,0.824,high_value; rapid_drain
+2026-11-30 09:20:00+00:00,2026-11-30 09:25:00,C090,3,4079.48,2868.13,1359.83,0.941,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:10:00+00:00,2026-11-30 09:15:00,C089,3,2833.22,1743.7,944.41,0.976,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C083,3,3394.39,2258.52,1131.46,0.926,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:20:00+00:00,2026-11-30 09:25:00,C264,3,3293.64,1930.75,1097.88,0.947,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:25:00+00:00,2026-11-30 09:30:00,C177,4,2757.24,791.42,689.31,0.189,3,1,0,False,True,True,False,True,True,0.72,velocity; rapid_drain; geo_anomaly
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C252,3,1250.62,1221.01,416.87,0.185,2,1,0,False,False,False,False,True,True,0.657,geo_anomaly
+2026-11-30 09:00:00+00:00,2026-11-30 09:05:00,C278,4,2613.41,863.82,653.35,0.211,4,0,0,False,True,True,False,False,True,0.741,velocity; rapid_drain
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C094,3,3839.73,2697.03,1279.91,0.932,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C151,4,2626.77,750.38,656.69,0.097,4,0,0,False,True,True,False,False,True,0.693,velocity; rapid_drain
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C205,4,3098.27,862.21,774.57,0.284,4,0,0,False,True,True,False,False,True,0.754,velocity; rapid_drain
+2026-11-30 09:10:00+00:00,2026-11-30 09:15:00,C109,3,2740.64,1868.47,913.55,0.905,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:00:00+00:00,2026-11-30 09:05:00,C235,2,1053.67,1027.13,526.84,0.109,1,1,0,False,False,False,False,True,True,0.54,geo_anomaly
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C042,2,5084.27,4837.56,2542.14,0.26,2,0,1,True,False,True,False,False,True,0.824,high_value; rapid_drain
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C121,3,3833.66,2681.05,1277.89,0.935,0,3,1,True,False,True,True,False,True,0.962,high_value; rapid_drain; takeover_risk
+2026-11-30 09:20:00+00:00,2026-11-30 09:25:00,C054,2,3529.71,3411.05,1764.86,0.055,1,1,0,True,False,True,False,True,True,0.785,high_value; rapid_drain; geo_anomaly
+2026-11-30 09:15:00+00:00,2026-11-30 09:20:00,C099,4,2884.91,797.46,721.23,0.241,3,1,0,False,True,True,False,True,True,0.731,velocity; rapid_drain; geo_anomaly
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C089,4,2893.75,841.83,723.44,0.217,4,0,0,False,True,True,False,False,True,0.737,velocity; rapid_drain
+2026-11-30 09:25:00+00:00,2026-11-30 09:30:00,C212,2,6290.86,6058.53,3145.43,0.152,2,0,0,True,False,True,False,False,True,0.803,high_value; rapid_drain
+2026-11-30 09:25:00+00:00,2026-11-30 09:30:00,C145,2,3265.66,3041.39,1632.83,0.176,2,0,0,True,False,True,False,False,True,0.808,high_value; rapid_drain
+2026-11-30 09:05:00+00:00,2026-11-30 09:10:00,C266,2,5170.68,4942.07,2585.34,0.112,1,1,0,True,False,True,False,True,True,0.796,high_value; rapid_drain; geo_anomaly
+2026-11-30 09:10:00+00:00,2026-11-30 09:15:00,C093,4,2575.67,680.65,643.92,0.216,4,0,0,False,True,True,False,False,True,0.699,velocity; rapid_drain

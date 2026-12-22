@@ -1,0 +1,13 @@
+{
+  "top_decile_lift": 3.821,
+  "top_decile_capture": 0.3846,
+  "top_decile_precision": 0.4396,
+  "top20_capture": 0.5481,
+  "top20_lift": 2.738,
+  "top40_capture": 0.7596,
+  "precall_lr_auc": 0.7612,
+  "postcall_lr_auc": 0.8971,
+  "precall_gbt_auc": 0.7659,
+  "postcall_gbt_auc": 0.896,
+  "precall_gbt_pr_auc": 0.4291
+}
